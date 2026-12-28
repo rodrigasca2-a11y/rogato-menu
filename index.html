@@ -384,5 +384,36 @@ try{
   }
 }catch(e){}
 </script>
+<style>
+.item .ph-img{display:block;width:calc(100% + 28px);max-width:none;margin:-12px -14px 4px;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in;grid-column:1/-1}
+.item.solo.ph .bot{grid-row:2/span 2}
+.item.flash{outline:4px solid var(--a)}
+#antojo{margin-top:8px}#antojo p{margin:0 0 10px;font:800 1.5rem Montserrat,sans-serif;text-transform:uppercase;color:var(--r)}
+#antojo div{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+#antojo button{flex:0 0 min(72%,280px);scroll-snap-align:start;position:relative;border:0;padding:0;border-radius:16px;overflow:hidden;aspect-ratio:4/5;cursor:pointer;background:#111}
+#antojo img{width:100%;height:100%;object-fit:cover}
+#antojo span{position:absolute;inset:auto 0 0;padding:44px 14px 12px;background:linear-gradient(#0000,#000d);color:#fff;text-align:left;font:800 1rem/1.25 Montserrat,sans-serif}
+#antojo b{display:block;color:var(--a);font-size:1.2rem}
+#zoom{border:0;padding:0;background:none;max-width:94vw}
+#zoom img{display:block;max-width:94vw;max-height:88vh;border-radius:14px}
+#zoom::backdrop{background:#000d}
+</style>
+<dialog id="zoom" aria-label="Foto del platillo"><form method="dialog"><button style="border:0;padding:0;background:none" aria-label="Cerrar foto"><img alt=""></button></form></dialog>
+<script>
+(()=>{const F={'Molcajete (Parrilla para dos)':['molcajete',18],'Arrachera Texas':['arrachera',55],'Club sándwich con papas':['club-sandwich',43],'Chicken Bake':['chicken-bake',34],'Flautas':['flautas',50]};
+const s=document.createElement('section');s.id='antojo';s.innerHTML='<p>Antójate</p><div></div>';
+const z=document.getElementById('zoom'),cards=[...document.querySelectorAll('.item')];
+for(const [n,[f,y]] of Object.entries(F)){
+ const c=cards.find(x=>x.querySelector('.nm').textContent===n);if(!c)continue;
+ const img=Object.assign(new Image(),{className:'ph-img',src:`fotos/${f}.jpg`,alt:n,loading:'lazy'});img.style.objectPosition=`50% ${y}%`;
+ img.onclick=()=>{z.querySelector('img').src=img.src;z.querySelector('img').alt=n;z.showModal()};
+ c.classList.add('ph');c.prepend(img);
+ const b=document.createElement('button');b.type='button';
+ b.innerHTML=`<img src="fotos/${f}.jpg" alt="" style="object-position:50% ${y}%"><span>${n}<b>${c.querySelector('.p').textContent}</b></span>`;
+ b.onclick=()=>{c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('in','flash');setTimeout(()=>c.classList.remove('flash'),2000)};
+ s.lastChild.append(b)}
+document.getElementById('menu').prepend(s);
+const q=document.getElementById('q');q.addEventListener('input',()=>s.hidden=!!q.value.trim())})();
+</script>
 </body>
 </html>
